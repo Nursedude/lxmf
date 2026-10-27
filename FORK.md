@@ -18,6 +18,17 @@ of [Reticulum](https://github.com/Nursedude/reticulum).
 
 ## Upstream merge history
 
+### `1.0.1+mf.13` → `1.0.1+mf.14` (2026-10-26) — follow rns `1.3.9+mf.0`
+
+Pin-only release, no LXMF code change (`LXMF/` identical to mf.13 except
+`_version.py`). rns `1.3.9+mf.0` = `1.3.8+mf.11` + upstream 1.3.9, whose
+headline fix is the rnsh authentication bypass (remote command execution in
+1.3.8's `rnsh/session.py`). Same reason as mf.8/mf.13: lxmf's exact pin must
+name the substrate it rolls with, or `pip check` / a fresh resolve fails on
+every box rolled to rns 1.3.9. Fork tests against rns `1.3.9+mf.0` (scratch
+venv, `pip check` clean): clean_links_mutation 4, outbound_toctou 5,
+reconnecting_peer_link_cache 5 passed, rc=0.
+
 ### `1.0.1+mf.12` → `1.0.1+mf.13` (2026-10-21) — follow rns `1.3.8+mf.11`
 
 Pin-only release, no LXMF code change (`LXMF/` identical to mf.12 except
