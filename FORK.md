@@ -18,6 +18,16 @@ of [Reticulum](https://github.com/Nursedude/reticulum).
 
 ## Upstream merge history
 
+### `1.0.1+mf.14` → `1.0.1+mf.15` (2026-12-14) — follow rns `1.3.9+mf.1`
+
+Pin-only release, no LXMF code change (`LXMF/` identical to mf.14 except
+`_version.py`). rns `1.3.9+mf.1` = `1.3.9+mf.0` + a client-disconnect
+(gracious) persist that rewrites the packet hashlist at most hourly instead of
+every 5 min (REL-1 SD-card writes: ~4.5 GB/day of rnsd writes on the busiest
+box were whole-file `packet_hashlist` rewrites). No wire-format change. Same
+reason as mf.8/mf.13/mf.14: lxmf's exact pin must name the substrate it rolls
+with, or `pip check` / a fresh resolve fails on every box rolled to rns mf.1.
+
 ### `1.0.1+mf.13` → `1.0.1+mf.14` (2026-10-26) — follow rns `1.3.9+mf.0`
 
 Pin-only release, no LXMF code change (`LXMF/` identical to mf.13 except
